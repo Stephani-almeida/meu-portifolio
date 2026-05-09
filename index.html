@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stephani Almeida</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --purple: #b07fff;
+    --purple-dim: #b07fff33;
+    --purple-mid: #b07fff88;
+    --bg: #07050a;
+    --surface: #0e0b14;
+    --surface2: #13101a;
+    --border: #221a33;
+    --text: #d4c8f0;
+    --muted: #6a5a8a;
+    --font-mono: 'Share Tech Mono', monospace;
+    --font-display: 'Syne', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-display); min-height: 100vh; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(176,127,255,0.015) 2px, rgba(176,127,255,0.015) 4px); pointer-events: none; z-index: 0; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; border-bottom: 1px solid var(--border); background: rgba(7,5,10,0.92); backdrop-filter: blur(12px); }
+  .nav-logo { font-family: var(--font-mono); color: var(--purple); font-size: 14px; letter-spacing: 2px; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-decoration: none; letter-spacing: 2px; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--purple); }
+  main { position: relative; z-index: 1; }
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 6rem 2rem 4rem; max-width: 900px; margin: 0 auto; }
+  .hero-tag { font-family: var(--font-mono); font-size: 12px; color: var(--purple); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px; }
+  .hero-tag::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--purple); }
+  h1 { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 6rem); font-weight: 800; line-height: 0.95; color: #fff; margin-bottom: 1.5rem; letter-spacing: -2px; }
+  h1 span { color: var(--purple); display: block; }
+  .hero-desc { font-size: 1.05rem; color: var(--muted); max-width: 480px; line-height: 1.8; margin-bottom: 2.5rem; font-family: var(--font-mono); }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { font-family: var(--font-mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; padding: 12px 24px; border: 1px solid var(--purple); background: transparent; color: var(--purple); cursor: pointer; text-decoration: none; transition: all 0.2s; display: inline-block; }
+  .btn:hover { background: var(--purple); color: var(--bg); }
+  .btn-ghost { border-color: var(--border); color: var(--muted); }
+  .btn-ghost:hover { border-color: var(--muted); background: transparent; color: var(--text); }
+  section { padding: 6rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 4px; color: var(--purple); text-transform: uppercase; margin-bottom: 0.5rem; }
+  h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; color: #fff; margin-bottom: 3rem; letter-spacing: -1px; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .about-text { font-family: var(--font-mono); font-size: 14px; color: var(--muted); line-height: 2; }
+  .about-text p + p { margin-top: 1rem; }
+  .about-text strong { color: var(--purple); font-weight: 400; }
+  .status-card { border: 1px solid var(--border); padding: 1.5rem; background: var(--surface); }
+  .status-line { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 0.75rem; display: flex; justify-content: space-between; }
+  .status-line span:last-child { color: var(--purple); }
+  .status-divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+  .skill-card { border: 1px solid var(--border); padding: 1.25rem; background: var(--surface); transition: border-color 0.2s, background 0.2s; position: relative; overflow: hidden; }
+  .skill-card::before { content: ''; position: absolute; top: 0; left: 0; width: 2px; height: 0; background: var(--purple); transition: height 0.3s; }
+  .skill-card:hover::before { height: 100%; }
+  .skill-card:hover { border-color: var(--purple-mid); background: var(--surface2); }
+  .skill-icon { font-size: 22px; margin-bottom: 0.75rem; display: block; }
+  .skill-name { font-family: var(--font-mono); font-size: 13px; color: var(--text); display: block; margin-bottom: 0.25rem; }
+  .skill-type { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .projects-grid { display: grid; gap: 1.5rem; }
+  .project-card { border: 1px solid var(--border); padding: 2rem; background: var(--surface); transition: border-color 0.2s; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; }
+  .project-card:hover { border-color: var(--purple-mid); }
+  .project-number { font-family: var(--font-mono); font-size: 11px; color: var(--purple); letter-spacing: 2px; margin-bottom: 0.5rem; }
+  .project-title { font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 0.75rem; letter-spacing: -0.5px; }
+  .project-desc { font-family: var(--font-mono); font-size: 13px; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+  .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border: 1px solid var(--border); color: var(--muted); }
+  .project-arrow { font-size: 24px; color: var(--muted); align-self: center; transition: color 0.2s, transform 0.2s; }
+  .project-card:hover .project-arrow { color: var(--purple); transform: translateX(4px); }
+  .project-link { font-family: var(--font-mono); font-size: 11px; color: var(--purple); text-decoration: none; letter-spacing: 1px; border-bottom: 1px solid var(--purple-dim); padding-bottom: 1px; transition: border-color 0.2s; }
+  .project-link:hover { border-color: var(--purple); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .contact-card { border: 1px solid var(--border); padding: 1.5rem; background: var(--surface); display: flex; align-items: center; gap: 1rem; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+  .contact-card:hover { border-color: var(--purple-mid); background: var(--surface2); }
+  .contact-icon { font-size: 20px; color: var(--purple); flex-shrink: 0; }
+  .contact-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 0.25rem; }
+  .contact-value { font-family: var(--font-mono); font-size: 13px; color: var(--text); }
+  footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 2px; }
+  footer span { color: var(--purple); }
+  .line-sep { border: none; border-top: 1px solid var(--border); max-width: 900px; margin: 0 auto; }
+  @media (max-width: 600px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-arrow { display: none; }
+    nav { padding: 1rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">SA_SEC</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#habilidades">Skills</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+<main>
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">Cybersecurity Student</div>
+      <h1>Stephani<span>Almeida.</span></h1>
+      <p class="hero-desc">Estudante de cibersegurança apaixonada por proteger sistemas e desenvolver soluções digitais. Experiência em desenvolvimento web com foco em segurança e boas práticas.</p>
+      <div class="hero-cta">
+        <a href="#projetos" class="btn">Ver Projetos</a>
+        <a href="#contato" class="btn btn-ghost">Entrar em Contato</a>
+      </div>
+    </div>
+  </div>
+  <hr class="line-sep">
+  <section id="sobre">
+    <div class="section-label">// 001 — whoami</div>
+    <h2>Sobre mim</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Olá! Sou <strong>Stephani Almeida</strong>, estudante de <strong>Cibersegurança</strong> com experiência prática em desenvolvimento web.</p>
+        <p>Trabalhei no <strong>Mercado Livre</strong>, onde tive a oportunidade de desenvolver projetos reais e aplicar boas práticas de programação em ambientes de alta escala.</p>
+        <p>Meu objetivo é unir o conhecimento em <strong>desenvolvimento</strong> com a especialização em <strong>segurança da informação</strong> para construir sistemas mais seguros e resilientes.</p>
+      </div>
+      <div class="status-card">
+        <div class="status-line"><span>STATUS</span><span>● Disponível</span></div>
+        <hr class="status-divider">
+        <div class="status-line"><span>CURSO</span><span>Cibersegurança</span></div>
+        <div class="status-line"><span>EXP.</span><span>Mercado Livre</span></div>
+        <div class="status-line"><span>FOCO</span><span>Segurança + Dev</span></div>
+        <div class="status-line"><span>LOCAL</span><span>Brasil</span></div>
+        <hr class="status-divider">
+        <div class="status-line"><span>PROJETOS</span><span>02 concluídos</span></div>
+      </div>
+    </div>
+  </section>
+  <hr class="line-sep">
+  <section id="habilidades">
+    <div class="section-label">// 002 — skills.list()</div>
+    <h2>Habilidades</h2>
+    <div class="skills-grid">
+      <div class="skill-card"><span class="skill-icon">🐍</span><span class="skill-name">Python</span><span class="skill-type">Back-end · Scripts</span></div>
+      <div class="skill-card"><span class="skill-icon">☕</span><span class="skill-name">Java</span><span class="skill-type">Back-end · OOP</span></div>
+      <div class="skill-card"><span class="skill-icon">⚡</span><span class="skill-name">JavaScript</span><span class="skill-type">Front · Back-end</span></div>
+      <div class="skill-card"><span class="skill-icon">🌐</span><span class="skill-name">HTML</span><span class="skill-type">Estrutura Web</span></div>
+      <div class="skill-card"><span class="skill-icon">🎨</span><span class="skill-name">CSS</span><span class="skill-type">Estilo · Layout</span></div>
+      <div class="skill-card"><span class="skill-icon">🗄️</span><span class="skill-name">MySQL</span><span class="skill-type">Banco de Dados</span></div>
+    </div>
+  </section>
+  <hr class="line-sep">
+  <section id="projetos">
+    <div class="section-label">// 003 — projects.load()</div>
+    <h2>Projetos</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div>
+          <div class="project-number">PROJ_001</div>
+          <div class="project-title">Validação de Notas Fiscais — SAP</div>
+          <p class="project-desc">Aplicação que importa relatórios da plataforma SAP e os valida com planilhas base, verificando automaticamente a entrada de notas fiscais no sistema. Reduz erros manuais e agiliza a conferência fiscal.</p>
+          <div class="project-tags"><span class="tag">Python</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+          <br>
+          <a href="https://validacaonfs.onrender.com/" target="_blank" class="project-link">↗ acessar projeto</a>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+      <div class="project-card">
+        <div>
+          <div class="project-number">PROJ_002</div>
+          <div class="project-title">Freezing Mensal — Mercado Livre</div>
+          <p class="project-desc">Ferramenta desenvolvida para facilitar o processo de freezing mensal interno do Mercado Livre, automatizando etapas do fluxo e reduzindo o tempo operacional da equipe.</p>
+          <div class="project-tags"><span class="tag">Python</span><span class="tag">JavaScript</span></div>
+          <br>
+          <a href="https://freezingmeli.onrender.com" target="_blank" class="project-link">↗ acessar projeto</a>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+    </div>
+  </section>
+  <hr class="line-sep">
+  <section id="contato">
+    <div class="section-label">// 004 — contact.init()</div>
+    <h2>Contato</h2>
+    <div class="contact-grid">
+      <a href="mailto:stephanigomes83@gmail.com" class="contact-card">
+        <span class="contact-icon">✉</span>
+        <div><div class="contact-label">Email</div><div class="contact-value">stephanigomes83@gmail.com</div></div>
+      </a>
+      <a href="tel:+5512997485056" class="contact-card">
+        <span class="contact-icon">📱</span>
+        <div><div class="contact-label">WhatsApp / Telefone</div><div class="contact-value">(12) 99748-5056</div></div>
+      </a>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Feito com 💻 por <span>Stephani Almeida</span> · 2026</p>
+</footer>
+</body>
+</html>
